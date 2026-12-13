@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Контрольная корзина</title>
+<header class="header-cart__icon"><a href="/cart" aria-label="Корзина">0</a></header>
+<main></main>
+<script>
+const products = [
+  {id: '11', name: 'Смартфон Alpha', price: 100},
+  {id: '22', name: 'Смартфон Beta', price: 40},
+];
+const quantities = JSON.parse(sessionStorage.getItem('basket') || '{}');
+const main = document.querySelector('main');
+const catalog = location.pathname === '/store/smartfony';
+const staleSummary = __STALE_SUMMARY__;
+
+function update(changed) {
+  const count = products.reduce((sum, p) => sum + (quantities[p.id] || 0), 0);
+  document.querySelector('header a').textContent = count;
+  sessionStorage.setItem('basket', JSON.stringify(quantities));
+  if (catalog) return;
+  let cost = 0;
+  for (const product of products) {
+    const row = main.querySelector('[data-product-id="' + product.id + '"]');
+    const qty = quantities[product.id];
+    if (!row) continue;
+    row.querySelector('.position-count').textContent = qty;
+    row.querySelector('.position-sum-price').textContent = product.price * qty;
+    cost += product.price * qty;
+  }
+  main.querySelector('.js-cart__subtotal').textContent = cost;
+  // The mutant changes only the lower counter after a quantity click.
+  if (!staleSummary || !changed) main.querySelector('#cart-total-product-count').textContent = count;
+}
+
+for (const p of products) {
+  if (catalog) {
+    main.insertAdjacentHTML('beforeend', `<article class="product-vertical" data-product-id="${p.id}">
+      <h2>${p.name}</h2><button class="quick-add-product-to-cart">В корзину</button></article>`);
+    main.lastElementChild.querySelector('button').onclick = () => {
+      quantities[p.id] = (quantities[p.id] || 0) + 1;
+      update(true);
+    };
+  } else if (quantities[p.id]) {
+    main.insertAdjacentHTML('beforeend', `<section class="cart-list__item" data-product-id="${p.id}">
+      <h3>${p.name}</h3><span class="position-price">${p.price}</span>
+      <button class="cart-quantity-decrease">−</button><span class="position-count"></span>
+      <button class="cart-quantity-increase">+</button><span class="position-sum-price"></span></section>`);
+    const row = main.lastElementChild;
+    for (const [direction, delta] of [['decrease', -1], ['increase', 1]]) {
+      row.querySelector('.cart-quantity-' + direction).onclick = () => {
+        quantities[p.id] += delta;
+        update(true);
+      };
+    }
+  }
+}
+if (!catalog) main.insertAdjacentHTML('beforeend',
+  '<p>Итого: <span id="cart-total-product-count"></span> шт. на сумму <span class="js-cart__subtotal"></span> ₽</p>');
+update(false);
+</script>
+</html>

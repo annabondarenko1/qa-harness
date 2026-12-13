@@ -22,13 +22,13 @@ jobs:
       - run: python tests/cart.py gate
       - if: always()
         run: |
-          echo "Yupe cart — ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "Yupe cart — ${{ job.status }} · commit $GITHUB_SHA · run $GITHUB_RUN_ID" >> "$GITHUB_STEP_SUMMARY"
           if test -f evidence/run.json; then
             jq -r '.steps[] | "- \(.action) • шт. \(.count) • сумма \(.subtotal)"' evidence/run.json >> "$GITHUB_STEP_SUMMARY"
           fi
       - if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cart-evidence
+          name: cart-evidence-${{ github.sha }}-${{ github.run_id }}-${{ github.run_attempt }}
           path: evidence/run.json
           retention-days: 7
