@@ -6,7 +6,7 @@
 
 Если добавить по одному iPhone и Samsung, а затем нажать «+» у каждого, в корзине будет четыре смартфона. Счётчик в шапке показывает **4**, сумма пересчитывается до **215 960 ₽**, но в нижней строке остаётся **«Итого: 2 товар(ов)»**. Ошибка воспроизведена в Microsoft Edge.
 
-[Шаги воспроизведения](report/ui-opencode.md)
+[Шаги воспроизведения](report/ui-opencode.md) · [Скриншот корзины](https://github.com/annabondarenko1/qa-harness/releases/download/submission-2026-12-14/04-full-cart.png)
 
 ## Запуск
 
@@ -33,4 +33,4 @@ python tests/test_ui_opencode.py
 
 В проекте использован OpenCode 1.19.6. Для него настроены три роли: изучение источников, подготовка тестов и независимое ревью. Командой `/star-ui` OpenCode создал и запустил тест кнопок количества. Исходники и протоколы собраны в [results/](results/README.md).
 
-[Правила](docs/test-rules.md) · [Контракты](checks/) · [Чек-лист проекта](docs/checklist.md)
+[Правила](docs/test-rules.md) · [Контракты](checks/) · [Чек-лист проекта](docs/checklist.md) · [Результаты прогонов и скриншоты](https://github.com/annabondarenko1/qa-harness/releases/tag/submission-2026-12-14)
