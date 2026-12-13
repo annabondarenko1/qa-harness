@@ -1,0 +1,142 @@
+{
+  "started": 1797192899.9364872,
+  "site": "https://demo.yupe.ru/",
+  "catalog": "https://demo.yupe.ru/store/smartfony",
+  "digest": "102a3057250119eccec1da625a18ad1528bb5e6392f38e8f5c11fff403b867d7",
+  "products": {
+    "A": {
+      "id": "7",
+      "name": "Смартфон APPLE iPhone 6 Plus MGAC2RU/A 128Gb, серый",
+      "url": "https://demo.yupe.ru/store/smartfony/smartfon-apple-iphone-6-plus-mgac2rua-128gb-seryy.html",
+      "price": "63990"
+    },
+    "B": {
+      "id": "9",
+      "name": "Смартфон SAMSUNG Galaxy S6 Duos SM-G920F 64Gb, белый",
+      "url": "https://demo.yupe.ru/store/smartfony/smartfon-samsung-galaxy-s6-duos-sm-g920f-64gb-belyy.html",
+      "price": "43990"
+    }
+  },
+  "steps": [
+    {
+      "action": "empty",
+      "http": 200,
+      "rows": [],
+      "count": 0,
+      "subtotal": "0",
+      "empty": true
+    },
+    {
+      "action": "add-A",
+      "http": 200,
+      "rows": [
+        {
+          "id": "7",
+          "qty": 1,
+          "price": "63990",
+          "sum": "63990"
+        }
+      ],
+      "count": 1,
+      "subtotal": "63990",
+      "empty": false
+    },
+    {
+      "action": "repeat-A",
+      "http": 200,
+      "rows": [
+        {
+          "id": "7",
+          "qty": 2,
+          "price": "63990",
+          "sum": "127980"
+        }
+      ],
+      "count": 2,
+      "subtotal": "127980",
+      "empty": false
+    },
+    {
+      "action": "update-A",
+      "http": 200,
+      "rows": [
+        {
+          "id": "7",
+          "qty": 3,
+          "price": "63990",
+          "sum": "191970"
+        }
+      ],
+      "count": 3,
+      "subtotal": "191970",
+      "empty": false
+    },
+    {
+      "action": "add-B",
+      "http": 200,
+      "rows": [
+        {
+          "id": "7",
+          "qty": 3,
+          "price": "63990",
+          "sum": "191970"
+        },
+        {
+          "id": "9",
+          "qty": 1,
+          "price": "43990",
+          "sum": "43990"
+        }
+      ],
+      "count": 4,
+      "subtotal": "235960",
+      "empty": false
+    },
+    {
+      "action": "remove-A",
+      "http": 200,
+      "rows": [
+        {
+          "id": "9",
+          "qty": 1,
+          "price": "43990",
+          "sum": "43990"
+        }
+      ],
+      "count": 1,
+      "subtotal": "43990",
+      "empty": false
+    },
+    {
+      "action": "remove-B",
+      "http": 200,
+      "rows": [],
+      "count": 0,
+      "subtotal": "0",
+      "empty": true
+    }
+  ],
+  "catalog_snapshot": {
+    "source": "https://demo.yupe.ru/store/smartfony",
+    "heading": "Смартфоны",
+    "received": 1797192900.3250723,
+    "cards": [
+      {
+        "id": "7",
+        "name": "Смартфон APPLE iPhone 6 Plus MGAC2RU/A 128Gb, серый",
+        "url": "https://demo.yupe.ru/store/smartfony/smartfon-apple-iphone-6-plus-mgac2rua-128gb-seryy.html"
+      },
+      {
+        "id": "9",
+        "name": "Смартфон SAMSUNG Galaxy S6 Duos SM-G920F 64Gb, белый",
+        "url": "https://demo.yupe.ru/store/smartfony/smartfon-samsung-galaxy-s6-duos-sm-g920f-64gb-belyy.html"
+      },
+      {
+        "id": "8",
+        "name": "Смартфон SAMSUNG Galaxy S6 Edge SM-G925F 32Gb, белый",
+        "url": "https://demo.yupe.ru/store/smartfony/smartfon-samsung-galaxy-s6-edge-sm-g925f-32gb-belyy.html"
+      }
+    ]
+  },
+  "finished": 1797192901.4003131
+}

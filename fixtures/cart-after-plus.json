@@ -1,0 +1,11 @@
+{
+  "description": "Синтетический пример после A+: две единицы A, одна B; до доставки.",
+  "prices": {"A": "100", "B": "40"},
+  "quantities": {"A": 2, "B": 1},
+  "observed": {
+    "visible_rows": 2, "document_reloaded": false,
+    "A.rows": 1, "A.quantity": 2, "A.unit_price": "100", "A.line_total": "200",
+    "B.rows": 1, "B.quantity": 1, "B.unit_price": "40", "B.line_total": "40",
+    "subtotal": "240", "header_count": 3, "total_count": 3
+  }
+}

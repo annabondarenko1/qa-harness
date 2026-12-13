@@ -1,0 +1,12 @@
+scenario: TC-02
+catalog_path: /store/smartfony
+given: {}
+when: add-A
+invariants:
+  items:
+    A: 1
+  rules:
+  - CART-001
+  - COUNT-001
+  - SUM-001
+evidence: evidence/run.json#/steps/1

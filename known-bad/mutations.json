@@ -1,0 +1,11 @@
+[
+  [["steps",2,"rows",0,"qty"],1,"CART-001"],
+  [["steps",3,"rows",0,"sum"],"0","SUM-001"],
+  [["steps",4,"subtotal"],"0","SUM-001"],
+  [["steps",4,"count"],2,"COUNT-001"],
+  [["steps",5,"rows"],[],"CART-001"],
+  [["steps",6,"empty"],false,"EMPTY-001"],
+  [["steps",0,"http"],500,"EVID-001"],
+  [["started"],0,"EVID-001"],
+  [["products","A","url"],"https://demo.yupe.ru/store/noutbuki/test.html","PHONE-001"]
+]

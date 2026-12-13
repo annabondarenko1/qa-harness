@@ -1,0 +1,6 @@
+fixture: fixtures/cart-after-plus.json
+cases:
+  - {field: total_count, value: 2, expected: 3}
+  - {field: header_count, value: 2, expected: 3}
+  - {field: subtotal, value: "140", expected: "240"}
+  - {field: document_reloaded, value: true, expected: false}

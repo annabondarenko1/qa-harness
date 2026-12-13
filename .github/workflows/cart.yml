@@ -1,0 +1,34 @@
+name: Yupe cart
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '15 0 * * *'
+permissions:
+  contents: read
+jobs:
+  cart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements.txt
+      - run: python tests/cart.py lint
+      - run: python tests/negative.py
+      - run: python tests/ui_known_bad.py
+      - run: python tests/cart.py live
+      - run: python tests/cart.py gate
+      - if: always()
+        run: |
+          echo "Yupe cart — ${{ job.status }}" >> "$GITHUB_STEP_SUMMARY"
+          if test -f evidence/run.json; then
+            jq -r '.steps[] | "- \(.action) • шт. \(.count) • сумма \(.subtotal)"' evidence/run.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cart-evidence
+          path: evidence/run.json
+          retention-days: 7

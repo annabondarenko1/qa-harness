@@ -1,0 +1,7 @@
+.env*
+evidence/
+.venv/
+__pycache__/
+node_modules/
+.opencode/package.json
+.opencode/*lock*

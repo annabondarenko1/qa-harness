@@ -1,0 +1,37 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "openai/gpt-6.2-sol",
+  "permission": {
+    "read": {
+      "*": "allow",
+      ".env*": "deny",
+      "**/.env*": "deny"
+    },
+    "edit": {
+      "*": "deny",
+      "checks/*": "allow",
+      "docs/*": "allow",
+      "**/tests/test_smartphone_cart.py": "allow",
+      "tests/test_smartphone_cart.py": "allow",
+      "tests/test_ui_opencode.py": "allow",
+      "**/tests/test_ui_opencode.py": "allow",
+      "context/*": "allow",
+      "fixtures/*": "allow",
+      "results/*": "allow"
+    },
+    "bash": {
+      "*": "deny",
+      "python tools/sources.py": "allow",
+      "python tests/cart.py lint": "allow",
+      "python tests/negative.py": "allow",
+      "python tests/cart.py live": "ask",
+      "python tests/cart.py gate": "allow",
+      "git push*": "deny",
+      "python tests/test_smartphone_cart.py": "allow",
+      "python tests/test_phone_shopping.py": "allow",
+      "python tests/browser_quantity.py": "allow",
+      "python tests/test_ui_opencode.py": "allow"
+    },
+    "webfetch": "deny"
+  }
+}
