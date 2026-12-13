@@ -9,9 +9,9 @@ const products = [
   {id: '11', name: 'Смартфон Alpha', price: 100},
   {id: '22', name: 'Смартфон Beta', price: 40},
 ];
-const quantities = JSON.parse(sessionStorage.getItem('basket') || '{}');
 const main = document.querySelector('main');
 const catalog = location.pathname === '/store/smartfony';
+const quantities = catalog ? {} : JSON.parse(sessionStorage.getItem('basket') || '{}');
 const staleSummary = __STALE_SUMMARY__;
 
 function update(changed) {
@@ -37,8 +37,10 @@ for (const p of products) {
   if (catalog) {
     main.insertAdjacentHTML('beforeend', `<article class="product-vertical" data-product-id="${p.id}">
       <h2>${p.name}</h2><button class="quick-add-product-to-cart">В корзину</button></article>`);
-    main.lastElementChild.querySelector('button').onclick = () => {
-      quantities[p.id] = (quantities[p.id] || 0) + 1;
+    const add = main.lastElementChild.querySelector('button');
+    add.onclick = () => {
+      quantities[p.id] = 1;
+      add.disabled = true;
       update(true);
     };
   } else if (quantities[p.id]) {
